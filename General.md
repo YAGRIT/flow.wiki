@@ -6,6 +6,19 @@
 
 # Backlog
 
+### 26.09.24 - 02.09.24 
+Собрать и запустить 
+* Slang
+* Arcilator 
+* Circt
+* LLVM (MLIR)
+* Chisel (?)
+
+### 02.09.24  - 08.09.24 
+* Воспроизвести локально ошибки, при сборке ядра Саши с помощью CIRCT
+* Настроить flow разработки
+
+
 # Материалы 
 
 * CIRCT - https://circt.llvm.org/  https://github.com/llvm/circt
