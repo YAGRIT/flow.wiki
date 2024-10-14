@@ -8,14 +8,16 @@
 
 ### `csr.sv`
 
-`circt-verilog  core/enums.sv core/csr.sv` - `error: unpacked arrays in 'inside' expressions not supported `
+`circt-verilog  core/enums.sv core/csr.sv`
 
-<details> <summary> error </summary>
+<details> <summary> error: unpacked arrays in 'inside' expressions not supported </summary>
+
 ```bash
 core/csr.sv:215:17: error: unpacked arrays in 'inside' expressions not supported
             if (mcause_t'({wd[31], wd[3:0]}) inside {recognized_causes} && wd[30:4] == 0) begin
                 ^
 ```
+
 </details>
 
 ### `adder.sv`
@@ -24,10 +26,11 @@ core/csr.sv:215:17: error: unpacked arrays in 'inside' expressions not supported
 
 ### `mux.sv`
 
-`circt-verilog  core/mux.sv` - `Assertion failed: (detail::isPresent(Val) && "dyn_cast on a non-existent value"), function dyn_cast, file Casting.h, line 656.`
+`circt-verilog  core/mux.sv`
 
-<details> <summary>abort</summary>
-```
+<details> <summary> Assertion failed: (detail::isPresent(Val) && "dyn_cast on a non-existent value"), function dyn_cast, file Casting.h, line 656. </summary>
+
+```bash
 Assertion failed: (detail::isPresent(Val) && "dyn_cast on a non-existent value"), function dyn_cast, file Casting.h, line 656.
 PLEASE submit a bug report to https://github.com/llvm/circt and include the crash backtrace.
 Stack dump:
@@ -74,37 +77,45 @@ Stack dump:
 #39 0x000000018b754274 
 zsh: abort      ~/git_proj/circt/build/bin/circt-verilog core/mux.sv
 ```
+
 </details>
 
 ### `cu.sv`
 
-`circt-verilog core/enums.sv core/mux.sv core/cu.sv` - `unsupported set membership case statement`
-<details> <summary> error </summary>
-```
+`circt-verilog core/enums.sv core/mux.sv core/cu.sv`
+
+<details> <summary> error: unsupported set membership case statement </summary>
+
+```bash
 core/cu.sv:360:25: error: unsupported set membership case statement
                         unique case (funct3) inside
                         ^
 ```
+
 </details>
 
-after deleate `unique` and `inside` - `error: only simple bit vectors supported in 'inside' expressions `
+after deleate `unique` and `inside`
 
-<details> <summary> error </summary>
-```
+<details> <summary> error: only simple bit vectors supported in 'inside' expressions </summary>
+
+```bash
 core/cu.sv:547:14: error: only simple bit vectors supported in 'inside' expressions
         ro = csr_id inside {CSR_MVENDORID, CSR_MARCHID, CSR_MIMPID, CSR_MHARTID};
              ^
 ```
+
 </details>
 
 ### `cpu.sv`
 
-`circt-verilog core/enums.sv core/mux.sv core/cu.sv core/register.sv core/counter.sv core/le_to_be.sv core/regfile.sv core/alu.sv core/csr.sv core/adder.sv core/datapath.sv core/cpu.sv` - `error: unsupported set membership case statement` from `cu.sv` dependency
+`circt-verilog core/enums.sv core/mux.sv core/cu.sv core/register.sv core/counter.sv core/le_to_be.sv core/regfile.sv core/alu.sv core/csr.sv core/adder.sv core/datapath.sv core/cpu.sv`
 
-<details> <summary> error </summary>
-```
+<details> <summary> error: unsupported set membership case statement </summary>
+
+```bash
 core/cu.sv:360:25: error: unsupported set membership case statement
                         unique case (funct3) inside
                         ^
 ```
+
 </details>
