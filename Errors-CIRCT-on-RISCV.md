@@ -6,7 +6,7 @@
 
 ### Assertion failed: (detail::isPresent(Val) && "dyn_cast on a non-existent value")
 
-[mux.sv](#muxsv)
+[mux.sv], (#muxsv)
 
 ### error: unsupported set membership case statement
 
