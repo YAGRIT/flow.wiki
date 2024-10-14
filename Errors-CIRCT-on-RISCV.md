@@ -1,12 +1,32 @@
-### `enums.sv`
+# Errors
+
+### error: unpacked arrays in 'inside' expressions not supported 
+
+[csr.sv](#csrsv)
+
+### Assertion failed: (detail::isPresent(Val) && "dyn_cast on a non-existent value")
+
+[mux.sv](#muxsv)
+
+### error: unsupported set membership case statement
+
+[cu.sv](#cusv), [cpu.sv](#cpusv)
+
+### error: only simple bit vectors supported in 'inside' expressions
+
+[cu.sv](#cusv)
+
+# Files
+
+### enums.sv
 
 `circt-verilog  core/enums.sv` - compiled
 
-### `alu.sv`
+### alu.sv
 
 `circt-verilog  core/enums.sv core/alu.sv` - compiled
 
-### `csr.sv`
+### csr.sv
 
 `circt-verilog  core/enums.sv core/csr.sv`
 
@@ -20,11 +40,11 @@ core/csr.sv:215:17: error: unpacked arrays in 'inside' expressions not supported
 
 </details>
 
-### `adder.sv`
+### adder.sv
 
 `circt-verilog  core/adder.sv` - compiled
 
-### `mux.sv`
+### mux.sv
 
 `circt-verilog  core/mux.sv`
 
@@ -80,7 +100,7 @@ zsh: abort      ~/git_proj/circt/build/bin/circt-verilog core/mux.sv
 
 </details>
 
-### `cu.sv`
+### cu.sv
 
 `circt-verilog core/enums.sv core/mux.sv core/cu.sv`
 
@@ -106,7 +126,7 @@ core/cu.sv:547:14: error: only simple bit vectors supported in 'inside' expressi
 
 </details>
 
-### `cpu.sv`
+### cpu.sv
 
 `circt-verilog core/enums.sv core/mux.sv core/cu.sv core/register.sv core/counter.sv core/le_to_be.sv core/regfile.sv core/alu.sv core/csr.sv core/adder.sv core/datapath.sv core/cpu.sv`
 
