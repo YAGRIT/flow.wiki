@@ -137,7 +137,8 @@ core/cu.sv:360:25: error: unsupported set membership case statement
                         unique case (funct3) inside
                         ^
 ```
-_______________________________________________________________________
+</details>
+_________________________________________
 
 ### register.sv 
 
@@ -155,9 +156,13 @@ _______________________________________________________________________
 
 `circt-verilog le_to_be.sv` - compiled
 
+</details>
+
 ### regfile.sv
 
-<details> <summary>  error: failed to legalize operation 'moore.variable'
+`circt-verilog register.sv counter.sv regfile.sv`
+
+<details> <summary>  error: failed to legalize operation 'moore.variable' </summary>
 
 ```bash
 regfile.sv:16:18: error: failed to legalize operation 'moore.variable'
@@ -165,6 +170,7 @@ regfile.sv:16:18: error: failed to legalize operation 'moore.variable'
                  ^
 regfile.sv:16:18: note: see current operation: %32 = "moore.variable"() <{name = "registers"}> : () -> !moore.ref<uarray<31 x l32>>
 ```
+</details>
 
 ### led_mmap.sv
 
