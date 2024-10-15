@@ -6,11 +6,11 @@
 
 ### Assertion failed: (detail::isPresent(Val) && "dyn_cast on a non-existent value")
 
-[mux.sv], (#muxsv)
+[mux.sv](#muxsv)
 
 ### error: unsupported set membership case statement
 
-[cu.sv](#cusv) [cpu.sv](#cpusv)
+[cu.sv](#cusv), [cpu.sv](#cpusv)
 
 ### error: only simple bit vectors supported in 'inside' expressions
 
