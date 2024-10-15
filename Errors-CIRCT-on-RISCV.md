@@ -16,6 +16,10 @@
 
 [cu.sv](#cusv)
 
+### error: failed to legalize operation 'moore.variable'
+
+[regfile.sv](#regfilesv)
+
 # Files
 
 ### enums.sv
