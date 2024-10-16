@@ -292,6 +292,28 @@ ram.sv:15:18: error: 'comb.extract' op from bit too large for input
 `circt-verilog testbench.sv rom.sv ram.sv led_mmap.sv word_mmap.sv mmu.sv dut_bus_slave.sv cpu.sv enums.sv cu.sv datapath.sv mux.sv le_to_be.sv regfile.sv register.sv adder.sv alu.sv csr.sv counter.sv`
 
 <details> <summary> </summary>
-
+./testbench.sv:101:19: error: expression is not assignable
+        .dev_addr('{rom_addr, ram_addr, led_addr, mtime_addr, mtimecmp_addr, dut_bus_addr}),
+                  ^
+./testbench.sv:102:17: error: expression is not assignable
+        .dev_re('{rom_re, ram_re, led_re, mtime_re, mtimecmp_re, dut_bus_re}),
+                ^
+./testbench.sv:104:17: error: expression is not assignable
+        .dev_we('{rom_we, ram_we, led_we, mtime_we, mtimecmp_we, dut_bus_we}),
+                ^
+./testbench.sv:105:17: error: expression is not assignable
+        .dev_wd('{rom_wd, ram_wd, led_wd, mtime_wd, mtimecmp_wd, dut_bus_wd}),
+                ^
+./testbench.sv:141:35: error: cannot mix continuous and procedural assignments to variable 'dut_bus_rx'
+            logic [7:0] rx_byte = dut_bus_rx.pop_front();
+                                  ^
+./testbench.sv:80:17: remark: also assigned here
+        .bus_rx(dut_bus_rx),
+                ^
+./testbench.sv:142:25: error: cannot mix strings and integers in a concatenation (use a cast if this is desired)
+            str = {str, rx_byte};
+                        ^
+./dut_bus_slave.sv:1:8: error: design element does not have a time scale defined but others in the design do
+module dut_bus_slave (
 
 </details>
