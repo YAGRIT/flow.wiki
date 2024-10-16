@@ -292,6 +292,7 @@ ram.sv:15:18: error: 'comb.extract' op from bit too large for input
 `circt-verilog testbench.sv rom.sv ram.sv led_mmap.sv word_mmap.sv mmu.sv dut_bus_slave.sv cpu.sv enums.sv cu.sv datapath.sv mux.sv le_to_be.sv regfile.sv register.sv adder.sv alu.sv csr.sv counter.sv`
 
 <details> <summary> </summary>
+```bash
 ./testbench.sv:101:19: error: expression is not assignable
         .dev_addr('{rom_addr, ram_addr, led_addr, mtime_addr, mtimecmp_addr, dut_bus_addr}),
                   ^
@@ -315,5 +316,5 @@ ram.sv:15:18: error: 'comb.extract' op from bit too large for input
                         ^
 ./dut_bus_slave.sv:1:8: error: design element does not have a time scale defined but others in the design do
 module dut_bus_slave (
-
+```
 </details>
