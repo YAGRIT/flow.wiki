@@ -18,7 +18,7 @@
 
 ### error: failed to legalize operation 'moore.variable'
 
-[regfile.sv](#regfilesv)
+[regfile.sv](#regfilesv), [ram.sv](#ramsv)
 
 # Files
 
