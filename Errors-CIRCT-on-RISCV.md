@@ -20,6 +20,10 @@
 
 [regfile.sv](#regfilesv), [ram.sv](#ramsv)
 
+### error: expression is not assignable
+
+[testbench.sv](#testbenchsv)
+
 # Files
 
 ### enums.sv
