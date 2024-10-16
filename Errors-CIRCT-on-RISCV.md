@@ -247,6 +247,22 @@ ram.sv:15:18: error: failed to legalize operation 'moore.variable'
 ```
 </details> 
 
+### rom.sv
+
+`circt-verilog rom.sv`
+
+<details> <summary>  error: unknown name `INITIAL_FILE` </summary>
+
+```bash
+rom.sv:27:13: error: unknown name `INITIAL_FILE`
+        if (INITIAL_FILE != "") begin
+            ^
+rom.sv:5:22: note: no rvalue generated for Parameter
+    parameter string INITIAL_FILE = ""
+```
+</details> 
+
+
 ### word_mmap.sv
 
 `circt-verilog word_mmap.sv`
