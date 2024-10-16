@@ -29,9 +29,9 @@
 ### 10.10.24 - 17.10.24
 * Реализовать Makefile для автоматического запуска всех шагов обработки (sv → mlir → opt mlir → llvm ir → asm → so → executable) для всего проекта 
 * Составить на GitHub Wiki каталог ошибок, возникающих при обработке следующих файлов RTL и связанных с недостаточной поддержкой языка тулчейном CIRCT:
-** register.sv, counter.sv, le_to_be.sv, regfile.sv, led_mmap.sv, datapath.sv
-** enums.sv, alu.sv, csr.sv, adder.sv, mux.sv, cu.sv, cpu.sv
-** mmu.sv, ram.sv, rom.sv, word_mmap.sv, dut_bus_slave.sv, testbench.sv
+- register.sv, counter.sv, le_to_be.sv, regfile.sv, led_mmap.sv, datapath.sv
+- enums.sv, alu.sv, csr.sv, adder.sv, mux.sv, cu.sv, cpu.sv
+- mmu.sv, ram.sv, rom.sv, word_mmap.sv, dut_bus_slave.sv, testbench.sv
 * Обобщить результаты предыдущей задачи в отчёте на GitHub Wiki, определив сложность и способ устранения каждой группы ошибок 
 
 # Материалы 
