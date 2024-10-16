@@ -274,3 +274,15 @@ ram.sv:15:18: error: 'comb.extract' op from bit too large for input
     assign rd = rd_words[addr[31:2]];
 ```
 </details> 
+
+### dut_bus_slave.sv
+
+`circt-verilog dut_bus_slave.sv`
+
+<details> <summary>  error: top-level module 'dut_bus_slave' has unconnected 'ref' port 'bus_rx' (Как я понимаю, в данном случае это ок)</summary> 
+
+```bash
+./dut_bus_slave.sv:3:25: error: top-level module 'dut_bus_slave' has unconnected 'ref' port 'bus_rx'
+    ref    logic [ 7:0] bus_rx[$],
+```
+</details> 
