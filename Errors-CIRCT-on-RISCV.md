@@ -267,11 +267,13 @@ rom.sv:5:22: note: no rvalue generated for Parameter
 
 `circt-verilog word_mmap.sv`
 
-<details> <summary>  error: failed to legalize operation 'moore.variable' </summary>
+<details> <summary>  error: 'comb.extract' op from bit too large for input </summary>
 
 ```bash
-ram.sv:15:18: error: 'comb.extract' op from bit too large for input
+./word_mmap.sv:22:26: error: 'comb.extract' op from bit too large for input
     assign rd = rd_words[addr[31:2]];
+                         ^
+./word_mmap.sv:22:26: note: see current operation: %18 = "comb.extract"(%17) <{lowBit = 2 : i32}> : (i30) -> i30
 ```
 </details> 
 
