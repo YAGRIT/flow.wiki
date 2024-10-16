@@ -232,3 +232,17 @@ mmu.sv:137:28: error: value must be positive
 mmu.sv:156:30: error: value must be positive
                 chosen_dev = ChosenDevWidth'(i);
 ```
+</details> 
+
+### ram.sv
+
+`circt-verilog ram.sv`
+
+
+<details> <summary>  error: failed to legalize operation 'moore.variable' </summary>
+
+```bash
+ram.sv:15:18: error: failed to legalize operation 'moore.variable'
+    logic [31:0] ram[WORDS];
+```
+</details> 
