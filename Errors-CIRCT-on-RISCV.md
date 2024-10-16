@@ -318,6 +318,12 @@ ram.sv:15:18: error: 'comb.extract' op from bit too large for input
 ./testbench.sv:80:17: remark: also assigned here
         .bus_rx(dut_bus_rx),
                 ^
+```
+</details>
+
+<details> <summary> error: cannot mix strings and integers in a concatenation (use a cast if this is desired) </summary>
+
+```bash
 ./testbench.sv:142:25: error: cannot mix strings and integers in a concatenation (use a cast if this is desired)
             str = {str, rx_byte};
                         ^
