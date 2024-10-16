@@ -291,7 +291,7 @@ ram.sv:15:18: error: 'comb.extract' op from bit too large for input
 
 `circt-verilog testbench.sv rom.sv ram.sv led_mmap.sv word_mmap.sv mmu.sv dut_bus_slave.sv cpu.sv enums.sv cu.sv datapath.sv mux.sv le_to_be.sv regfile.sv register.sv adder.sv alu.sv csr.sv counter.sv`
 
-<details> <summary> </summary>
+<details> <summary> error: expression is not assignable </summary>
 
 ```bash
 ./testbench.sv:101:19: error: expression is not assignable
@@ -306,6 +306,12 @@ ram.sv:15:18: error: 'comb.extract' op from bit too large for input
 ./testbench.sv:105:17: error: expression is not assignable
         .dev_wd('{rom_wd, ram_wd, led_wd, mtime_wd, mtimecmp_wd, dut_bus_wd}),
                 ^
+```
+</details>
+
+<details> <summary> error: cannot mix continuous and procedural assignments to variable 'dut_bus_rx' </summary>
+
+```bash
 ./testbench.sv:141:35: error: cannot mix continuous and procedural assignments to variable 'dut_bus_rx'
             logic [7:0] rx_byte = dut_bus_rx.pop_front();
                                   ^
