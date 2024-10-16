@@ -191,7 +191,6 @@ There are no errors in datapath.sv, but it didn't compile due to an error in cu.
 `circt-verilog mmu.sv`
 
 error: value must be positive
-<details>
 mmu.sv:17:34: error: value must be positive
     output logic [31:2] dev_addr[DEVICE_COUNT],
                                  ^
