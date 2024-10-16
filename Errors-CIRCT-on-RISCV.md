@@ -185,3 +185,49 @@ regfile.sv:16:18: note: see current operation: %32 = "moore.variable"() <{name =
 `circt-verilog register.sv counter.sv le_to_be.sv regfile.sv led_mmap.sv enums.sv datapath.sv cu.sv adder.sv alu.sv mux.sv csr.sv`
 
 There are no errors in datapath.sv, but it didn't compile due to an error in cu.sv.
+
+### mmu.sv
+
+`circt-verilog mmu.sv`
+
+error: value must be positive
+<details>
+mmu.sv:17:34: error: value must be positive
+    output logic [31:2] dev_addr[DEVICE_COUNT],
+                                 ^
+mmu.sv:19:32: error: value must be positive
+    output logic        dev_re[DEVICE_COUNT],
+                               ^
+mmu.sv:20:32: error: value must be positive
+    input  logic [31:0] dev_rd[DEVICE_COUNT],
+                               ^
+mmu.sv:22:32: error: value must be positive
+    output logic        dev_we[DEVICE_COUNT],
+                               ^
+mmu.sv:23:32: error: value must be positive
+    output logic [31:0] dev_wd[DEVICE_COUNT],
+                               ^
+mmu.sv:25:39: error: value must be positive
+    input logic        dev_rw        [DEVICE_COUNT],
+                                      ^
+mmu.sv:26:39: error: value must be positive
+    input logic [31:0] dev_addr_start[DEVICE_COUNT],
+                                      ^
+mmu.sv:27:39: error: value must be positive
+    input logic [31:0] dev_addr_end  [DEVICE_COUNT]
+                                      ^
+mmu.sv:134:31: error: value must be positive
+    logic [31:0] addr_base_in[DEVICE_COUNT];
+                              ^
+mmu.sv:135:29: error: value must be positive
+    logic access_fault_r_in[DEVICE_COUNT];
+                            ^
+mmu.sv:136:29: error: value must be positive
+    logic access_fault_w_in[DEVICE_COUNT];
+                            ^
+mmu.sv:137:28: error: value must be positive
+    logic [31:0] word_r_in[DEVICE_COUNT];
+                           ^
+mmu.sv:156:30: error: value must be positive
+                chosen_dev = ChosenDevWidth'(i);
+</details>
