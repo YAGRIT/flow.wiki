@@ -327,6 +327,12 @@ ram.sv:15:18: error: 'comb.extract' op from bit too large for input
 ./testbench.sv:142:25: error: cannot mix strings and integers in a concatenation (use a cast if this is desired)
             str = {str, rx_byte};
                         ^
+```
+</details>
+
+<details> <summary> error: design element does not have a time scale defined but others in the design do </summary>
+
+```bash
 ./dut_bus_slave.sv:1:8: error: design element does not have a time scale defined but others in the design do
 module dut_bus_slave (
 ```
