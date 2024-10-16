@@ -246,3 +246,15 @@ ram.sv:15:18: error: failed to legalize operation 'moore.variable'
     logic [31:0] ram[WORDS];
 ```
 </details> 
+
+### word_mmap.sv
+
+`circt-verilog word_mmap.sv`
+
+<details> <summary>  error: failed to legalize operation 'moore.variable' </summary>
+
+```bash
+ram.sv:15:18: error: 'comb.extract' op from bit too large for input
+    assign rd = rd_words[addr[31:2]];
+```
+</details> 
