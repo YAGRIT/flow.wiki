@@ -1,30 +1,164 @@
 # Errors
+This document contains a list of all errors found while processing the Menace RTL files, grouped by [error kind](#by-kind) and by [file](#by-file).
 
-### error: unpacked arrays in 'inside' expressions not supported 
+## By kind
 
-[csr.sv](#csrsv)
+### error: unpacked arrays in 'inside' expressions not supported
+
+See: [csr.sv](#csrsv).
+
+[Immediate cause](https://github.com/YAGRIT/circt/blob/ab7e44457b64dccb712523f636d718154ea5f66e/lib/Conversion/ImportVerilog/Expressions.cpp#L557-L558).
+Fails at the ImportVerilog stage.
+
+**Relevant standard clauses:** 11.4.13 (set membership operator).
+
+> If an expression in the list is an unpacked array, its elements are traversed by descending into the array until reaching a singular value.
+
+Should be relatively straightforward to add support for in CIRCT.
 
 ### Assertion failed: (detail::isPresent(Val) && "dyn_cast on a non-existent value")
 
-[mux.sv](#muxsv)
+See: [mux.sv](#muxsv).
+
+[Immediate cause](https://github.com/YAGRIT/circt/blob/ab7e44457b64dccb712523f636d718154ea5f66e/include/circt/Dialect/HW/PortImplementation.h#L177).
+Fails at the MooreToCore stage.
+
+**Minimal repro:**
+
+```mlir
+module {
+  moore.module @test(in %in : !moore.uarray<1 x l32>) {}
+}
+```
+
+Run as `circt-opt --convert-moore-to-core`.
+
+This seems to be caused by a lack of support for unpacked arrays in module ports.
+As an interim solution we could implement a pass that would unpack ports with an `uarray` type into multiple "scalar" ports.
+It's, however, far from trivial.
 
 ### error: unsupported set membership case statement
 
-[cu.sv](#cusv), [cpu.sv](#cpusv)
+See: [cu.sv](#cusv), [cpu.sv](#cpusv).
+
+[Immediate cause](https://github.com/YAGRIT/circt/blob/ab7e44457b64dccb712523f636d718154ea5f66e/lib/Conversion/ImportVerilog/Statements.cpp#L211).
+Fails at the ImportVerilog stage.
+
+**Relevant standard clauses:** 12.5.4 (set membership case statement).
+
+> The keyword `inside` can be used after the parenthesized expression to indicate a set membership (see 11.4.13).
+> In a *case-inside* statement, the *case_expression* shall be compared with each *case_item_expression* (*open_range_list*) using the set membership inside operator.
+
+A set membership case statement can be translated into an equivalent case statement with do-not-cares (12.5.1).
+This might be the easiest way to add support for it.
+
+Or we could just change the RTL, since the use of `inside` is clearly extraneous.
 
 ### error: only simple bit vectors supported in 'inside' expressions
 
-[cu.sv](#cusv)
+See: [cu.sv](#cusv).
+
+[Immediate cause](https://github.com/YAGRIT/circt/blob/ab7e44457b64dccb712523f636d718154ea5f66e/lib/Conversion/ImportVerilog/Expressions.cpp#L561-L562).
+Fails at the ImportVerilog stage.
+
+In this case the canonical type of `csr_t` is an enumerated type.
+However, the AST node class for an enumerated type inherits from the `IntegralType` class.
+I think we can reimplement some of the code to work in terms of this base class, which would be ideal.
+Alternately, we could extract the base type, which is also stored in the AST node class and, in this case, is (or, rather, can be converted to) a simple bit vector.
 
 ### error: failed to legalize operation 'moore.variable'
 
-[regfile.sv](#regfilesv), [ram.sv](#ramsv)
+See: [regfile.sv](#regfilesv), [ram.sv](#ramsv).
+
+[Immediate cause](https://github.com/YAGRIT/circt/blob/ab7e44457b64dccb712523f636d718154ea5f66e/lib/Conversion/MooreToCore/MooreToCore.cpp#L474-L476).
+Fails at the MooreToCore stage.
+
+Both of these errors are caused by the lack of support for unpacked array type legalization.
+The type converter does not have a registered converter for `UnpackedArray`, causing the conversion to fail.
+For some reason the warning in the code (linked to above) is not printed anywhere, but running under GDB confirms this analysis.
+
+For smaller array sizes, we can consider unpacking an unpacked array variable definition into multiple variables.
+However, it is likely unfeasible for the `ram` module, which is instantiated with tens of thousands of elements.
+
+As far as I understand, there is no support for unpacked arrays in the core dialects.
+On the other hand, they do support packed arrays, which we could lower unpacked array types to.
+The packed and unpacked variants have a number of semantic differences, but there is already a precedent for this (see the unpacked struct type lowering).
+The main concern is that it could make simulation much slower.
+I do think it's worth trying it out anyway.
 
 ### error: expression is not assignable
 
-[testbench.sv](#testbenchsv)
+See: [testbench.sv](#testbenchsv).
 
-# Files
+[Immediate cause](https://github.com/YAGRIT/slang/blob/v3.0/source/ast/Expression.cpp#L452-L453).
+Fails at the ImportVerilog stage (in Slang).
+
+Slang 3.0 does not support using array literals in port connections.
+This is fixed in newer versions (I only tested 7.0, however), so fixing this would require updating the library.
+On the other hand, I believe CIRCT won't support this either, given the aforementioned problems with using unpacked arrays in module ports.
+See the previous discussion for more details.
+
+### error: value must be positive
+
+See: [mmu.sv](#mmusv).
+
+A false positive due to `DEVICE_COUNT` being zero in a standalone instantiation.
+
+### error: unknown name; note: no rvalue generated for Parameter
+
+See: [rom.sv](#romsv).
+
+[Immediate cause](https://github.com/YAGRIT/circt/blob/ab7e44457b64dccb712523f636d718154ea5f66e/lib/Conversion/ImportVerilog/Expressions.cpp#L61-L68).
+Fails at the ImportVerilog stage.
+
+While evaluation of the parameter succeeds, `materializeConstant` only supports integer types.
+A string parameter probably shouldn't be rematerialized for every use, however.
+We should probably add such parameters to the `valueSymbols` map.
+
+### error: 'comb.extract' op from bit too large for input
+
+See: [word_mmap.sv](#word_mmapsv).
+
+[Immediate cause](https://github.com/YAGRIT/circt/blob/ab7e44457b64dccb712523f636d718154ea5f66e/lib/Dialect/Comb/CombOps.cpp#L281-L282).
+Fails at the MooreToCore stage.
+
+This is a deficiency in the RTL: the address should be explicitly truncated.
+
+### error: top-level module has unconnected 'ref' port
+
+See: [dut_bus_slave.sv](#dut_bus_slavesv).
+
+A false positive due to the way we conducted tests.
+
+### error: cannot mix continuous and procedural assignments to variable
+
+See: [testbench.sv](#testbenchsv).
+
+[Immediate cause](https://github.com/YAGRIT/slang/blob/v3.0/source/ast/symbols/ValueSymbol.cpp#L180).
+Fails at the ImportVerilog stage (in Slang).
+
+It could be just my limited understanding of SystemVerilog semantics, but given that it works in Verilator and XSIM, it could be a Slang bug: the `dus_bus_rx` variable is passed by reference, so there isn't really any continuous assignment taking place here.
+Slang 7.0 still cannot handle this, by the way.
+
+This needs more investigation, however, to determine whether this is mandated by the SV spec or a bug after all.
+
+### error: cannot mix strings and integers in a concatenation (use a cast if this is desired)
+
+See: [testbench.sv](#testbenchsv).
+
+[Immediate cause](https://github.com/YAGRIT/slang/blob/v3.0/source/ast/expressions/OperatorExpressions.cpp#L1394-L1396).
+Fails at the ImportVerilog stage (in Slang).
+
+This is an RTL bug that can be easily fixed by adding an explicit cast.
+
+### error: design element does not have a time scale defined but others in the design do
+
+See: [testbench.sv](#testbenchsv).
+
+This, too, is an RTL bug.
+The module needs its own timescale directive.
+
+## By file
 
 ### enums.sv
 
@@ -102,7 +236,7 @@ Stack dump:
 #36 0x000000010215c9d8 executeWithSources(mlir::MLIRContext*, llvm::SourceMgr&) (/Users/ladisgin/git_proj/circt/build/bin/circt-verilog+0x10001c9d8)
 #37 0x0000000102144388 execute(mlir::MLIRContext*) (/Users/ladisgin/git_proj/circt/build/bin/circt-verilog+0x100004388)
 #38 0x000000010214400c main (/Users/ladisgin/git_proj/circt/build/bin/circt-verilog+0x10000400c)
-#39 0x000000018b754274 
+#39 0x000000018b754274
 zsh: abort      ~/git_proj/circt/build/bin/circt-verilog core/mux.sv
 ```
 
@@ -146,25 +280,18 @@ core/cu.sv:360:25: error: unsupported set membership case statement
                         ^
 ```
 </details>
-_________________________________________
 
-### register.sv 
-
+### register.sv
 
 `circt-verilog register.sv` - compiled
 
-
 ### counter.sv
 
-
 `circt-verilog register.sv counter.sv` - compiled
-
 
 ### le_to_be.sv
 
 `circt-verilog le_to_be.sv` - compiled
-
-</details>
 
 ### regfile.sv
 
@@ -236,12 +363,11 @@ mmu.sv:137:28: error: value must be positive
 mmu.sv:156:30: error: value must be positive
                 chosen_dev = ChosenDevWidth'(i);
 ```
-</details> 
+</details>
 
 ### ram.sv
 
 `circt-verilog ram.sv`
-
 
 <details> <summary>  error: failed to legalize operation 'moore.variable' </summary>
 
@@ -249,7 +375,7 @@ mmu.sv:156:30: error: value must be positive
 ram.sv:15:18: error: failed to legalize operation 'moore.variable'
     logic [31:0] ram[WORDS];
 ```
-</details> 
+</details>
 
 ### rom.sv
 
@@ -264,7 +390,7 @@ rom.sv:27:13: error: unknown name `INITIAL_FILE`
 rom.sv:5:22: note: no rvalue generated for Parameter
     parameter string INITIAL_FILE = ""
 ```
-</details> 
+</details>
 
 
 ### word_mmap.sv
@@ -279,19 +405,19 @@ rom.sv:5:22: note: no rvalue generated for Parameter
                          ^
 ./word_mmap.sv:22:26: note: see current operation: %18 = "comb.extract"(%17) <{lowBit = 2 : i32}> : (i30) -> i30
 ```
-</details> 
+</details>
 
 ### dut_bus_slave.sv
 
 `circt-verilog dut_bus_slave.sv`
 
-<details> <summary>  error: top-level module 'dut_bus_slave' has unconnected 'ref' port 'bus_rx' (Как я понимаю, в данном случае это ок)</summary> 
+<details> <summary>  error: top-level module 'dut_bus_slave' has unconnected 'ref' port 'bus_rx' (Как я понимаю, в данном случае это ок)</summary>
 
 ```bash
 ./dut_bus_slave.sv:3:25: error: top-level module 'dut_bus_slave' has unconnected 'ref' port 'bus_rx'
     ref    logic [ 7:0] bus_rx[$],
 ```
-</details> 
+</details>
 
 ### testbench.sv
 
